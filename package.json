@@ -1,0 +1,28 @@
+{
+  "name": "simulated-banking-app",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": "26.13.0"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names api,web \"npm:dev --workspace=@simulated-banking/api\" \"npm:dev --workspace=@simulated-banking/web\"",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run --config apps/api/vitest.config.ts",
+    "test:e2e": "playwright test --config apps/web/playwright.config.ts",
+    "test:coverage": "vitest run --config apps/api/vitest.config.ts --coverage",
+    "verify": "npm run typecheck && npm test && npm run test:coverage && npm run build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "concurrently": "10.1.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
